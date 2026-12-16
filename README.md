@@ -1,6 +1,7 @@
 # How Much Coordination Can Finite Knowledge Guarantee? Sharp Bounds on Welfare under Common Belief
 
 Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25263271 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25263272
 
 ## What this is
 
