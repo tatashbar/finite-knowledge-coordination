@@ -1,0 +1,24 @@
+grid points: 150
+linear programs solved: 140
+points with p >= p* (M = 0 by Theorem 1, no linear program): 10
+largest difference between linear program and closed form: 1.11e-16 (tolerance 1e-08)
+t=1/5 p=1/2 s=1999/10000 k=2 n=10 states=191 target mass=0.0223410278477279 M=0.0233576642335766
+t=1/5 p=1/2 s=1999/10000 k=2 n=100 states=1811 target mass=0.0232114294170545 M=0.0233576642335766
+t=1/5 p=1/2 s=1999/10000 k=3 n=50 states=1368 target mass=0.00602941944189128 M=0.00608943862987631
+t=2/5 p=3/5 s=3999/10000 k=2 n=10 states=81 target mass=0.311574065080216 M=0.355555555555556
+t=2/5 p=3/5 s=3999/10000 k=2 n=100 states=711 target mass=0.350269467382173 M=0.355555555555556
+t=2/5 p=3/5 s=3999/10000 k=3 n=50 states=468 target mass=0.229512651661175 M=0.237037037037037
+t=1/2 p=7/10 s=4999/10000 k=2 n=10 states=81 target mass=0.789199855752158 M=1
+t=1/2 p=7/10 s=4999/10000 k=2 n=100 states=711 target mass=0.973130803310627 M=1
+t=1/2 p=7/10 s=4999/10000 k=3 n=50 states=468 target mass=0.932209742293747 M=1
+t=2/3 p=33/40 s=13/20 k=1 n=1 states=9 target mass=0.526070038910506 M=1
+t=2/3 p=33/40 s=13/20 k=5 n=5 states=25 target mass=0.955562234056739 M=1
+t=2/3 p=33/40 s=13/20 k=10 n=10 states=45 target mass=0.997952749443892 M=1
+t=2/3 p=33/40 s=13/20 k=20 n=20 states=85 target mass=0.999995801511357 M=1
+t=2/3 p=33/40 s=13/20 k=50 n=50 states=205 target mass=0.999999999999964 M=1
+14 graphs built and checked
+9 repeated-belief chains evaluated (results/repeated_chains.csv)
+Table 1 written (results/table1.csv, results/table1_rows.tex)
+first row: (1-t) M / alpha = 0.18686 (division by alpha alone, for comparison with L)
+Figure 1 written (figures/frontiers.pdf)
+All checks passed.

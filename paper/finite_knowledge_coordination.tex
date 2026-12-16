@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={How Much Coordination Can Finite Knowledge Guarantee? Sharp Bounds on Welfare under Common Belief},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\pdfinfoomitdate=1
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\DeclareTextCommandDefault{\textdagger}{\ensuremath{\dagger}}
+\DeclareTextCommandDefault{\textdaggerdbl}{\ensuremath{\ddagger}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\AtBeginEnvironment{tabular}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+% author-year citations: \cite{key} gives "Author (year)", \cite[note]{key} gives "Author (year, note)"
+\DeclareRobustCommand\citeauthoryear[2]{#1 (#2}
+\AtBeginDocument{\def\@cite#1#2{#1\if@tempswa, #2\fi)}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Ss}{\mathcal S}
+\title{How Much Coordination Can Finite Knowledge Guarantee?\\[6pt] \large Sharp Bounds on Welfare under Common Belief}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026\\[2pt] \small Not yet peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two players can choose a safe payoff or undertake a project that succeeds only if both participate and the state is favorable. How much can they lose in the best Bayesian equilibrium when they know the favorable event to depth $k$ and hold it in common $p$-belief? We derive the supremum of the conditional welfare loss over finite common-prior models and evaluation events of probability at least $\alpha$. For a safe payoff $t$, known sufficient conditions guarantee efficient play at confidence $(1+t)/2$ under ordinary common belief and at confidence $t$ under repeated common belief; we show that both thresholds are sharp jointly with depth-$k$ knowledge. Below the ordinary threshold the full loss can persist at every finite depth when $t\ge1/2$ and $\alpha<1$. When $t<1/2$, a sharp geometric bound applies. A separate confidence term appears only when $2t<p<(1+t)/2$. The proof adapts the per-type inequality, the linear-programming bound and the chain construction of Kajii and Morris (1997b) to joint depth and common belief, and converts the resulting mass bound into a welfare bound conditional on an event.
+\end{abstract}
+
+\noindent\textbf{Keywords:} higher-order beliefs; coordination; equilibrium robustness; common priors; common $p$-belief.
+
+\noindent\textbf{JEL codes:} C72, D82.
+
+\section{Introduction}
+Consider two firms deciding whether to adopt a common technology. Each can keep its existing system and earn $t$. Adoption pays one if both firms adopt and the technology works, and zero otherwise. Suppose that each firm knows the technology works, each knows the other knows, and so on through ten levels. A policymaker also has evidence that the firms hold its viability in common belief with confidence $82.5\%$. What can the policymaker infer about the best attainable coordination outcome?
+
+At $t=2/3$, these observations allow complete failure even if they hold on more than $99\%$ of the prior probability mass. At confidence $5/6$, efficient adoption becomes sustainable throughout the evaluation event. The difference is small in probability units. It changes whether a first type can be forced to abandon adoption and thereby induce others to abandon it.
+
+\subsection{Three questions about the guarantee}
+The first question concerns equilibrium selection. Safety is always an equilibrium. Exhibiting that equilibrium would reveal little about whether institutions could help players coordinate on a better one. We therefore let the players select the equilibrium that maximizes welfare on the evaluation event. The adverse examples force every type in the affected component to choose safety, including in mixed equilibria.
+
+The second question concerns the size of that event. A counterexample at a single state need not matter ex ante. We require the event to have prior probability at least $\alpha$ and allow the analyst to identify it without informing the players. Publicly announcing this event would change the model. Since the event implies viability, a truthful public announcement would itself support adoption.
+
+The third question concerns the meaning of confidence. A firm may assign high probability both to viability and to the other firm receiving a sufficiently informative signal. The two sources of doubt can occur in disjoint states. Ordinary common belief allows this separation. Repeated common belief imposes a lower bound on the probability of their intersection. The distinction determines which threshold guarantees efficient coordination.
+
+\subsection{Results and method}
+When the safe payoff is below one half, each round of forced withdrawal requires more probability mass on earlier failures than it can transmit to later failures. Counting this mass across layers gives a geometric bound. The confidence restriction adds a second cost when a type must receive support from other types inside the common-belief event. At and above one half, a long path can instead carry nearly all the prior mass into states of high knowledge depth.
+
+The welfare step requires separate treatment. A failed project with one participant yields average payoff $t/2$, below the $t$ earned if both choose safety. We show that the probability cost of forcing one participant to withdraw while the other remains is large enough to absorb this additional loss. Consequently, a sharp welfare bound follows even though the greatest equilibrium need not maximize welfare on a selected event.
+
+The method comes from the critical path result of \cite{km97b}. The inequality at a type that is forced to withdraw is their Lemma~A, the charge scheme of Section~\ref{sec:upper} is a dual bound of the same type as their Lemmas~C--E, the constructions of Sections~\ref{sec:constructions} and~\ref{sec:repeated} are versions of their two-player chain, and the full loss for $t\ge1/2$ corresponds to their remark that the bound fails when the thresholds sum to at least one. The two sufficient confidence levels, $(1+t)/2$ for ordinary and $t$ for repeated common belief, are known results applied to this game (\cite{ms89}; \cite{ms96}; \cite{mor}). The paper derives the exact constant for joint depth and common belief, including the confidence term, matching finite constructions, and the welfare bound conditional on an event.
+
+Section~\ref{sec:lit} places the exercise in the literature. Sections~\ref{sec:model} and~\ref{sec:bounds} define the model and state the results. Sections~\ref{sec:graph}--\ref{sec:welfare} give the proof. Section~\ref{sec:repeated} compares belief operators and illustrates the bounds, and Section~\ref{sec:discussion} discusses what information would change the outcome. Section~\ref{sec:programs} describes the computations, and Section~\ref{sec:limits} states the limits of the results.
+
+\section{Related literature}\label{sec:lit}
+\paragraph{Finite knowledge.} \cite{rub} shows that a long sequence of acknowledgments can leave a strategically consequential difference between finite and common knowledge. In that environment the message protocol determines both the information partitions and the probability of long histories. Here the partitions and prior vary freely, subject to finiteness and full support, and the question is how much prior mass can carry forced failures when the favorable event is known to depth $k$, holding the payoff matrix fixed.
+
+\paragraph{Common belief.} \cite{ms89} define common $p$-belief and characterize it by evident events: $E$ is common $p$-belief at $\omega$ if and only if $\omega$ lies in an event $F$ on which each player assigns probability at least $p$ to $E$ and to $F$. This is the ordinary witness used here (Lemma~\ref{lem:marks}). \cite{km97a} extend the characterization to uncountably many signals. Repeated common belief, under which each player assigns probability at least $p$ to $E\cap F$ on $F$, has earlier sources described by \cite[Section~2.3]{mor}; \cite[Proposition~4.2]{ms96} give its fixed-point characterization and name it. \cite[Section~2.3]{mor} records the inclusions $R^pE\subseteq C^pE\subseteq R^{2p-1}E$, the second (informative only for $p>1/2$) as noted by \cite{ms96}, in whose proof of Lemma~5.2.4 it appears. Together with the standard argument that a profile can be played on an evident event when each type's belief in the relevant joint event reaches the best-response threshold (\cite{ms89}; \cite{mrs}; \cite[pp.~1284--1285]{km97b}), these inclusions give the sufficient conditions in Theorems~\ref{thm:ordinary} and~\ref{thm:repeated}: $p\ge(1+t)/2$ for ordinary and $p\ge t$ for repeated common belief. Lemmas~\ref{lem:repeated} and~\ref{lem:high} state them in the present setting. Since $E$ need not be known to either player, the relevant belief is in the intersection of $E$ with the opponent's participation, which is why the repeated operator at level $t$ appears.
+
+\paragraph{The critical path result and its proof.} \cite[Proposition~4.2]{km97b} show that when the belief thresholds sum to less than one, an event of high prior probability is common $p$-belief with high prior probability, for simple events; their Corollary~4.3 gives a weaker bound for all events. They illustrate the bound with a two-player chain whose weights grow by the factor $p/(1-p)$, and they show that the bound is tight and that it fails when the thresholds sum to at least one (their p.~1296, remark~(i)). Their proof in the Appendix bounds, for each finite number of rounds of the belief operator, the prior mass removed: Lemma~A bounds the mass that a type without enough belief can place on the event, and Lemmas~C--E write the maximization over information systems as a linear program and solve its dual, whose shadow prices satisfy a linear recursion. The upper bound in Section~\ref{sec:upper} uses the same two ingredients: the inequality of their Lemma~A at each type that is forced to withdraw (Lemma~\ref{lem:inflow}(i)), and a system of charges that plays the role of their dual prices, with the recursion $H_{j+1}=1+aH_j$. The linear relaxation of Section~\ref{sec:programs} is a program of the same type. The constructions in Sections~\ref{sec:constructions} and~\ref{sec:repeated} are versions of their chain. In the game studied here, $(A,A)$ is $t$-dominant on $E$, and the condition $2t<1$ of the critical path result is the condition under which Theorem~\ref{thm:ordinary} gives a geometric bound rather than full loss.
+
+\paragraph{Robustness.} \cite{mrs} relate equilibrium selection under higher-order uncertainty to $p$-dominance and belief potential, and \cite{km97b} define robustness to incomplete information. \cite{ot} analyze robustness in binary-action supermodular games using generalized belief operators and bounds uniform over type spaces, and connect robustness to monotone potential maximization for generic games. These papers concern which equilibria survive perturbations of a given game. The present paper fixes one game and one class of perturbations and computes exact worst-case values, including the boundary $t=1/2$.
+
+\paragraph{What this paper derives.} For the two-player game with safe payoff $t$ and an event $E$ known to neither player, the paper computes the supremum, over finite common-prior models, of the prior mass in $K^kE\cap C^pE$ at which no equilibrium plays $(A,A)$; this constant includes a confidence term that applies only for $2t<p<(1+t)/2$. It gives matching finite constructions, which show that the thresholds $(1+t)/2$ and $t$ are sharp jointly with depth-$k$ knowledge, and it converts the mass bound into the worst welfare loss in the best equilibrium, conditional on an evaluation event of probability at least $\alpha$. The sufficient conditions, the per-type inequality, the dual method and the chain constructions come from the works above.
+
+\section{Model and evaluation criterion}\label{sec:model}
+Let $\Omega$ be finite, with $\Prb(\omega)>0$ for every state. Player $i\in\{1,2\}$ observes the cell $Q_i(\omega)$ of a partition of $\Omega$ and uses the common prior $\Prb$. A cell of player $i$ is a \emph{type} of player $i$. Write $P_i(H)$ for the posterior probability $\Prb(H\mid Q_i(\omega))$ of an event $H$ at the current cell. Let $E\subseteq\Omega$ denote project viability. With $t\in(0,1)$ and $j\ne i$, payoffs are
+\[
+ u_i(A,a_j,\omega)=\one_E(\omega)\one_{\{a_j=A\}},
+ \qquad u_i(B,a_j,\omega)=t.
+\]
+On $E$ the game has the following payoffs.
+\[
+\begin{array}{c|cc}
+ & A & B\\ \hline
+ A &(1,1)&(0,t)\\
+ B &(t,0)&(t,t)
+\end{array}
+\]
+Outside $E$, action $B$ is strictly dominant. In the full-information benchmark the players coordinate on $A$ throughout $E$, with deviation margin $\delta=1-t$.
+
+\subsection{Knowledge and belief}
+Define $K H=\{\omega:P_i(H)=1\text{ at }Q_i(\omega)\text{ for both }i\}$ and iterate $K$ by composition, $K^{j+1}H=K(K^jH)$. For $0\le p\le1$, an \emph{ordinary $p$-witness} is an event $F$ such that at every state of $F$
+\[
+ P_i(E)\ge p,\qquad P_i(F)\ge p\quad (i=1,2).
+\]
+A \emph{repeated $p$-witness} is an event $F$ such that $P_i(E\cap F)\ge p$ at every state of $F$ for both players. Write $C^p E$ and $R^p E$ for the unions of all ordinary and of all repeated $p$-witnesses, respectively. Each union is itself a witness, since posteriors are monotone in the event (Lemma~\ref{lem:marks}). For $p=0$ both events are $\Omega$. Every repeated $p$-witness is an ordinary $p$-witness, so $R^pE\subseteq C^pE$.
+
+\subsection{Conditional welfare}
+Let $k\ge1$ be an integer and $0<\alpha\le1$. Write $G$ for an information model $(\Omega,\Prb,Q_1,Q_2,E)$ with the specified game. Choose $D\subseteq S=K^k E\cap C^p E$ with $\Prb(D)\ge\alpha$. This event need not be measurable to either player. A strategy maps a player's types to distributions on actions. Let $\mathcal B(G)$ be the set of Bayesian Nash equilibria under independent private randomization. Define
+\begin{equation}\label{eq:L}
+ V_D(\sigma)=\E_\sigma[(u_1+u_2)/2\mid D],\qquad
+ L(k,t,p,\alpha)=\sup_{G,D}\Bigl[1-\max_{\sigma\in\mathcal B(G)}V_D(\sigma)\Bigr].
+\end{equation}
+The maximum exists because $\mathcal B(G)$ is nonempty and compact and $V_D$ is continuous, and all-safe play is an equilibrium, since $A$ yields $0<t$ against $B$. Define $M(k,t,p)$ separately as the supremum over $G$ of the prior probability of the set of states of $S$ at which no equilibrium plays $(A,A)$ with positive probability. This definition imposes no minimum on the probability of $S$.
+
+\section{Sharp bounds}\label{sec:bounds}
+\begin{theorem}[Ordinary belief]\label{thm:ordinary}
+Put $p_*=(1+t)/2$, $a=(1-t)/t$ and $h=\max\{1,(p-t)/t\}$. Then
+\begin{equation}\label{eq:M}
+ M=\begin{cases}
+ 0 & p\ge p_*,\\
+ 1 & p<p_*,\ t\ge1/2,\\
+ \dfrac{2t}{a^k+(h-1)h^k} & p<p_*,\ t<1/2.
+ \end{cases}
+\end{equation}
+For $\alpha=1$, $L=0$. For $\alpha<1$,
+\begin{equation}\label{eq:loss}
+\boxed{\displaystyle L=(1-t)\min\left\{1,\frac{1-\alpha}{\alpha}\,\frac{M}{1-M}\right\},}
+\end{equation}
+where the second argument is infinite for $M=1$.
+\end{theorem}
+For $\alpha<1$ the supremum equals the full loss $1-t$ exactly when $\alpha\le M$. No finite model attains $M$ when $M>0$. For $t\ge1/2$, failure mass one would require $S=\Omega$, so $E=\Omega$ and no type is deleted. For $t<1/2$, the inequality $o(v)<t\,m(v)$ is strict, so $\Phi(v)>0$ at the tail of every target, and the inequalities of Lemmas~\ref{lem:mass} and~\ref{lem:welfare} are strict whenever a failure exists. Consequently, for $0<\alpha<1$ the value $L$ is attained exactly when $\alpha<M$ or $M=0$. At $\alpha=1$, full support and $D\subseteq E$ imply viability everywhere.
+
+\begin{corollary}\label{cor:asym}
+For fixed $t<1/2$, $p<p_*$ and $\alpha<1$, as $k\to\infty$,
+\[
+ L\sim 2t(1-t)\frac{1-\alpha}{\alpha}\left(\frac{t}{1-t}\right)^k .
+\]
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:const}(i) below, $1\le h<a$ in this region, so $(h-1)h^k/a^k\to0$ and $M=2ta^{-k}(1+o(1))\to0$. Hence the minimum in~(\ref{eq:loss}) is eventually the second argument, and $M/(1-M)\sim 2ta^{-k}=2t\,(t/(1-t))^k$.
+\end{proof}
+The confidence term $(h-1)h^k$ is positive only when $p>2t$, so it affects finite depths only when $2t<p<p_*$, an interval that exists precisely for $t<1/3$.
+
+The proof of Theorem~\ref{thm:ordinary} occupies Sections~\ref{sec:graph}--\ref{sec:welfare}: Section~\ref{sec:graph} translates the model into a weighted graph and characterizes the equilibria; Section~\ref{sec:upper} proves the upper bound on $M$; Section~\ref{sec:constructions} gives finite constructions that approach it; Section~\ref{sec:welfare} converts the mass bound into the welfare bound and completes the proof.
+
+\section{Graph representation and the equilibrium test}\label{sec:graph}
+\begin{definition}\label{def:graph}
+The \emph{graph} of an information model has one vertex for each type of each player and one edge for each state $\omega$, joining $Q_1(\omega)$ and $Q_2(\omega)$, with weight $w(\omega)=\Prb(\omega)$. Parallel edges are allowed. An edge is \emph{good} if its state lies in $E$ and \emph{bad} otherwise. The \emph{mass} $m(v)$ of a vertex $v$ is the total weight of its edges, that is, the prior probability of the cell.
+\end{definition}
+The graph is bipartite, every vertex has at least one edge, and at a type $v$ the posterior of an event $H$ is the weight of the edges of $H$ at $v$ divided by $m(v)$. Conversely, every finite bipartite multigraph with positive edge weights in which every vertex has an edge defines an information model: the states are the edges, the cells of player $1$ and player $2$ are the vertices of the two sides, and the prior is the normalized weight. Multiplying all weights of a connected component by a positive constant does not change any posterior. All shares below are relative to the mass of the vertex.
+
+Let $d(v)$ be the graph distance from $v$ to the nearest endpoint of a bad edge ($d(v)=\infty$ if the component of $v$ has no bad edge), and define the \emph{level} $\ell(v)=\min\{d(v),k\}$.
+
+\begin{lemma}[Levels and knowledge]\label{lem:levels}
+Let $k\ge1$.
+\begin{enumerate}
+\item[(a)] For every edge $uv$, $|d(u)-d(v)|\le1$ and $|\ell(u)-\ell(v)|\le1$.
+\item[(b)] For $j\ge1$, a state belongs to $K^jE$ if and only if both endpoints of its edge satisfy $d\ge j$. In particular, a state belongs to $K^kE$ if and only if both endpoints have level $k$.
+\item[(c)] Let a label $\lambda'(v)\in\{0,\dots,k\}$ be assigned to each vertex such that every endpoint of a bad edge has label $0$ and labels of adjacent vertices differ by at most one. Then $\lambda'(v)\le\ell(v)$ for every $v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A shortest path from $v$ to a bad endpoint, preceded by the edge $uv$, is a path from $u$; so $d(u)\le d(v)+1$, and symmetrically. Taking the minimum with $k$ preserves the inequality.
+
+(b) Induction on $j$. For $j=1$: by full support, $P_i(E)=1$ at a cell if and only if every state of the cell lies in $E$, that is, if the vertex is not an endpoint of a bad edge, which means $d\ge1$. For the step, suppose (b) holds for $j\ge1$. A state lies in $K^{j+1}E$ if and only if at both endpoints $v$ of its edge every incident edge lies in $K^jE$, that is, by the induction hypothesis, $d(v)\ge j$ and $d(u)\ge j$ for every neighbor $u$ of $v$. If $d(v)\ge j+1$, these conditions hold by (a). Conversely, if they hold, then $v$ is not a bad endpoint (as $d(v)\ge j\ge1$), so $d(v)=1+\min_u d(u)\ge j+1$. For the last statement, $d\ge k$ is the same as $\ell=k$.
+
+(c) If the component of $v$ has no bad edge, $\ell(v)=k\ge\lambda'(v)$. Otherwise follow a shortest path from $v$ to a bad endpoint $u$. Along its $d(v)$ edges the label changes by at most one per edge, and $\lambda'(u)=0$; hence $\lambda'(v)\le d(v)$. Since also $\lambda'(v)\le k$, $\lambda'(v)\le\ell(v)$.
+\end{proof}
+Part (c) is used for the constructions of Section~\ref{sec:constructions}: a label is a lower bound for the level, so a state whose two endpoints carry label $k$ lies in $K^kE$.
+
+Lemma~\ref{lem:marks} restates the evident-event characterization of \cite{ms89} in the graph.
+
+\begin{lemma}[Common belief as a marking]\label{lem:marks}
+Fix $p\in[0,1]$.
+\begin{enumerate}
+\item[(a)] The union of ordinary $p$-witnesses is an ordinary $p$-witness; hence $C^pE$ is the largest one. The same holds for repeated $p$-witnesses and $R^pE$.
+\item[(b)] Let $\Cs$ be the set of vertices incident to an edge of $C^pE$ (the \emph{marked} vertices). At every $v\in\Cs$ the good weight is at least $p\,m(v)$ and the weight of edges to $\Cs$ is at least $p\,m(v)$.
+\item[(c)] Conversely, if a set $\Cs'$ of vertices satisfies the two inequalities of (b) at each of its members, then the set of edges with both endpoints in $\Cs'$ is an ordinary $p$-witness.
+\item[(d)] $C^pE$ is exactly the set of edges with both endpoints in $\Cs$. Consequently $S=K^kE\cap C^pE$ is the set of good edges whose two endpoints are marked and have level $k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $F$ be the union of a family of witnesses and $\omega\in F$, say $\omega\in F'$ for a member $F'$. At $\omega$, $P_i(E)\ge p$ and $P_i(F)\ge P_i(F')\ge p$. For repeated witnesses, $P_i(E\cap F)\ge P_i(E\cap F')\ge p$.
+
+(b) A vertex $v\in\Cs$ is a cell containing a state of $C^pE$, which is a witness by (a); so $P_i(E)\ge p$ and $P_i(C^pE)\ge p$ at $v$. Every edge of $C^pE$ at $v$ joins $v$ to a vertex of $\Cs$, by definition of $\Cs$.
+
+(c) Let $F'$ be the set of edges with both endpoints in $\Cs'$. At an endpoint $v\in\Cs'$ of an edge of $F'$, the good share is at least $p$, and the edges of $F'$ at $v$ are exactly the edges from $v$ to $\Cs'$, whose share is at least $p$.
+
+(d) Every edge of $C^pE$ has both endpoints in $\Cs$ by definition. By (b) and (c) the set of edges with both endpoints in $\Cs$ is a witness, so by (a) it is contained in $C^pE$. The description of $S$ follows from Lemma~\ref{lem:levels}(b); $K^kE\subseteq E$ since $k\ge1$.
+\end{proof}
+
+\emph{Iterated deletion.} Start with every vertex active. As long as some active vertex $v$ has good weight to active vertices strictly less than $t\,m(v)$, delete one such vertex. Fix the resulting order of deletions and let $\Ss$ be the set of vertices that are never deleted (the \emph{survivors}). For a deleted vertex $v$, let $o(v)$ be the weight of the good edges joining $v$ to vertices that are deleted after $v$ or survive.
+
+\begin{lemma}[Equilibrium test]\label{lem:deletion}
+For the deletion order fixed above:
+\begin{enumerate}
+\item[(a)] In every equilibrium, every deleted type plays $B$ with probability one.
+\item[(b)] The profile $\sigma^*$ in which survivors play $A$ and deleted types play $B$ is an equilibrium.
+\item[(c)] $\Ss$ is the set of types that play $A$ with positive probability in some equilibrium; in particular, it does not depend on the order of deletion.
+\item[(d)] At a good state with both endpoints in $\Ss$, $\sigma^*$ plays $(A,A)$. At a state with at least one deleted endpoint, no equilibrium plays $(A,A)$ with positive probability.
+\item[(e)] Every deleted vertex satisfies $o(v)<t\,m(v)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Against a strategy $\sigma_j$ of the opponent, type $v$ obtains $t$ from $B$ and
+\[
+ \frac1{m(v)}\sum_{\omega\text{ good at }v} w(\omega)\,\sigma_j(A\mid u_\omega)
+\]
+from $A$, where $u_\omega$ is the other endpoint of $\omega$.
+
+(a) Induction along the deletion order. Suppose all types deleted before $v$ play $B$ with probability one in an equilibrium. At the time of its deletion, the good weight of $v$ to active vertices is less than $t\,m(v)$, and every other good edge of $v$ leads to a type that plays $B$. So $A$ yields less than $t$, and $v$ plays $B$ with probability one.
+
+(b) At termination, every survivor has good weight to survivors at least $t\,m(v)$, so $A$ yields at least $t$ against $\sigma^*$. A deleted type had good weight to active vertices less than $t\,m(v)$ when deleted, and the survivors are among those active vertices; so $A$ yields less than $t$ and $B$ is optimal.
+
+(c) By (a) a deleted type never plays $A$; by (b) every survivor plays $A$ in $\sigma^*$.
+
+(d) The first statement is the definition of $\sigma^*$; the second follows from (a).
+
+(e) The vertices deleted after $v$ or surviving are exactly the vertices active when $v$ is deleted.
+\end{proof}
+In particular, the states of $S$ at which no equilibrium plays $(A,A)$ with positive probability are exactly the states of $S$ with at least one deleted endpoint. We call them \emph{failures}.
+
+Lemmas~\ref{lem:repeated} and~\ref{lem:high} are the known sufficient conditions (Section~\ref{sec:lit}) written for this game.
+
+\begin{lemma}[Repeated witnesses and survivors]\label{lem:repeated}
+$R^tE$ is the set of states whose two endpoints survive. Hence for $p\ge t$ every state of $R^pE\cap E$ is played as $(A,A)$ in $\sigma^*$.
+\end{lemma}
+\begin{proof}
+Let $F$ be a repeated $t$-witness and suppose some endpoint of an edge of $F$ is deleted; let $v$ be the first such endpoint. When $v$ is deleted, all endpoints of edges of $F$ are active, so the good weight of $v$ to active vertices is at least the weight of $E\cap F$ at $v$, which is at least $t\,m(v)$. This contradicts the deletion of $v$. Conversely, let $F_\Ss$ be the set of edges with both endpoints in $\Ss$. At a survivor, the weight of $E\cap F_\Ss$ is the good weight to survivors, which is at least $t\,m(v)$; so $F_\Ss$ is a repeated $t$-witness. By Lemma~\ref{lem:marks}(a), $R^tE=F_\Ss$. For $p\ge t$, every repeated $p$-witness is a repeated $t$-witness, so $R^pE\subseteq R^tE$, and Lemma~\ref{lem:deletion}(d) applies.
+\end{proof}
+
+\begin{lemma}[High confidence]\label{lem:high}
+If $p\ge p_*$, every marked vertex survives. Hence $M=0$, and $V_D(\sigma^*)=1$ for every $D\subseteq S$.
+\end{lemma}
+\begin{proof}
+At $v\in\Cs$ the good weight and the weight to $\Cs$ are each at least $p\,m(v)$, so the good weight to $\Cs$ is at least $(2p-1)m(v)\ge t\,m(v)$, as $2p_*-1=t$. If some marked vertex were deleted, the first one would have, at its deletion, good weight to active vertices at least $t\,m(v)$, which is impossible. Every state of $S$ is a good edge between marked vertices (Lemma~\ref{lem:marks}(d)), so $\sigma^*$ plays $(A,A)$ on $S$.
+\end{proof}
+The argument shows that the marked edges form a repeated $(2p-1)$-witness, which is the inclusion $C^pE\subseteq R^{2p-1}E$ of \cite{ms96}, recorded by \cite{mor}.
+
+\section{Upper bound on the failure mass}\label{sec:upper}
+Throughout this section $t<1/2$ and $p<p_*$. Define
+\begin{gather*}
+ H_0=\tfrac12,\qquad H_{j+1}=1+aH_j,\qquad
+ \Delta_j=h^j(H_1-H_0),\qquad J_j=H_j+\Delta_j,\\
+ \lambda=1+(a-1)H_k+(h-1)\Delta_k .
+\end{gather*}
+
+\begin{lemma}[Constants]\label{lem:const}
+Let $t<1/2$ and $p<p_*$.
+\begin{enumerate}
+\item[(i)] $a>1$ and $1\le h<a$.
+\item[(ii)] $(a-1)H_j+1=a^j/(2t)$ and $\Delta_j=h^j/(2t)$ for every $j\ge0$.
+\item[(iii)] $H_j$ and $J_j$ are increasing in $j$, and $J_{j+1}=1+aH_j+h\Delta_j$.
+\item[(iv)] $\lambda=\bigl(a^k+(h-1)h^k\bigr)/(2t)>1$; that is, $1/\lambda$ is the third case of~(\ref{eq:M}).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $a>1$ because $t<1/2$. If $p\le2t$ then $h=1$; otherwise $h=(p-t)/t<(1-t)/t=a$ because $p<p_*<1$.
+(ii) For $j=0$, $(a-1)/2+1=(a+1)/2=1/(2t)$ since $a+1=1/t$. If it holds for $j$, then $(a-1)H_{j+1}+1=(a-1)(1+aH_j)+1=a\bigl((a-1)H_j+1\bigr)$. Also $H_1-H_0=(1+a)/2=1/(2t)$.
+(iii) By (ii), $H_j=(a^j/(2t)-1)/(a-1)$ increases with $j$, and $\Delta_j$ is nondecreasing since $h\ge1$. Finally $J_{j+1}=H_{j+1}+h\Delta_j=1+aH_j+h\Delta_j$.
+(iv) Combine the definition of $\lambda$ with (ii). Since $a^k\ge1>2t$ and $(h-1)h^k\ge0$, $\lambda>1$.
+\end{proof}
+
+\emph{Orientation and targets.} Fix a deletion order. Orient every good edge with at least one deleted endpoint from the endpoint deleted first to the other endpoint, where a survivor counts as deleted last. The tail of an oriented edge is always deleted. Good edges between two survivors and bad edges are not oriented. A \emph{target} is an oriented edge whose endpoints are both marked and have level $k$. By Lemmas~\ref{lem:marks}(d) and~\ref{lem:deletion}(d), the targets are exactly the failures. Let $X$ be the weight of targets whose head is deleted and $Y$ the weight of targets whose head survives. Write $W$ for the total weight.
+
+At a deleted vertex $v$ write $o=o(v)$ for the outgoing good weight, $I$ for the incoming good weight, $I_\Cs$ for the incoming good weight from marked vertices and $B$ for the weight of bad edges at $v$. Every good edge at a deleted vertex is oriented, so $m(v)=o+I+B$.
+
+Part (i) of the next lemma is the inequality of Lemma~A of \cite{km97b}, applied to a single type: a type whose belief in participation together with viability is below $t$ places at most $t/(1-t)$ times as much weight on that event as on its complement.
+
+\begin{lemma}[Inflow at deleted types]\label{lem:inflow}
+Let $v$ be deleted. Then
+\begin{enumerate}
+\item[(i)] $I+B\ge a\,o$;
+\item[(ii)] if $\ell(v)\ge1$, then $B=0$;
+\item[(iii)] if $p>2t$ and $v$ is marked, then $I\ge h\,o$, and if moreover $\ell(v)\ge1$, then $I_\Cs\ge h\,o$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:deletion}(e), $o<t\,m(v)$, so $m(v)\ge o/t$ (also when $o=0$).
+(i) $I+B=m(v)-o\ge o/t-o=a\,o$.
+(ii) A vertex of level at least one is not an endpoint of a bad edge.
+(iii) Here $h=(p-t)/t$, so $1+h=p/t$. The good weight of $v$ is $I+o\ge p\,m(v)$ by Lemma~\ref{lem:marks}(b); hence $I\ge p\,m(v)-o\ge (p/t)o-o=h\,o$. If $\ell(v)\ge1$, all edges of $v$ are good and oriented, and the weight to marked vertices, at least $p\,m(v)$, consists of incoming edges from marked vertices and of outgoing edges to marked vertices, of total weight at most $o$. Hence $I_\Cs\ge p\,m(v)-o\ge h\,o$.
+\end{proof}
+
+\emph{Charges and credits.} The following charges play the role of the dual prices in Lemmas~C--E of \cite{km97b}; the marked rows add the cost of support from inside the common-belief event. At each deleted vertex $v$, every bad edge receives a charge of $1/2$ per unit weight, every incoming good edge receives a charge, and every outgoing good edge receives a credit, at the following rates per unit weight, where $j=\ell(v)$:
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Rule & Applies to & Charge on incoming edge & Credit on outgoing edge\\
+\midrule
+unmarked & $v\notin\Cs$, or $p\le2t$ & $H_j$ & $aH_j$\\
+marked, level $0$ & $v\in\Cs$, $p>2t$, $j=0$ & $H_1$ & $aH_0+h\Delta_0$\\
+marked, level $j\ge1$ & $v\in\Cs$, $p>2t$, $j\ge1$ & $J_j$ from $\Cs$, else $H_j$ & $aH_j+h\Delta_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Survivors receive no charges and give no credits. If $p\le2t$, the unmarked rule is used everywhere and marks serve only to identify targets. Let $\Phi(v)$ be the total charge minus the total credit at $v$.
+
+\begin{lemma}[Balance at each deleted type]\label{lem:balance}
+$\Phi(v)\ge0$ for every deleted vertex $v$.
+\end{lemma}
+\begin{proof}
+Let $j=\ell(v)$ and use Lemma~\ref{lem:inflow}.
+
+\emph{Unmarked rule, $j=0$.} $\Phi=H_0I+B/2-aH_0\,o=\tfrac12(I+B-a\,o)\ge0$.
+
+\emph{Unmarked rule, $j\ge1$.} $B=0$ and $\Phi=H_j(I-a\,o)\ge0$.
+
+\emph{Marked rule, $j=0$.} Using $H_1-H_0=\Delta_0$,
+\[
+ \Phi=H_1I+\tfrac12B-(aH_0+h\Delta_0)o=\Delta_0(I-h\,o)+\tfrac12(I+B-a\,o)\ge0.
+\]
+
+\emph{Marked rule, $j\ge1$.} $B=0$; write $I=I_\Cs+I_N$. Then
+\[
+ \Phi=J_jI_\Cs+H_jI_N-(aH_j+h\Delta_j)o=H_j(I-a\,o)+\Delta_j(I_\Cs-h\,o)\ge0. \qedhere
+\]
+\end{proof}
+
+For an edge $e$, let $N(e)$ be the total charge minus credit that $e$ receives at its endpoints, per unit weight. Let $U=H_k$ if $p\le2t$ and $U=J_k$ if $p>2t$.
+
+\begin{lemma}[Net charge per edge]\label{lem:edge}
+Let $e$ be an edge.
+\begin{enumerate}
+\item[(a)] $N(e)\le1$ for every edge that is not a target.
+\item[(b)] $N(e)=1-\lambda$ for a target with deleted head.
+\item[(c)] $N(e)=1-\lambda-U$ for a target with surviving head.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A tail at level $i$ gives credit at rate at least $aH_i$, and exactly $aH_i+h\Delta_i$ if the marked rule applies to it.
+
+(a) A bad edge has $N(e)\le\tfrac12+\tfrac12=1$, and an unoriented good edge has $N(e)=0$. For an oriented edge with surviving head, $N(e)$ is minus the tail credit, so $N(e)\le0$. Let the head be deleted, at level $j$, and the tail at level $i$; by Lemma~\ref{lem:levels}(a), $j\le i+1$, and we use Lemma~\ref{lem:const}(iii).
+\begin{itemize}
+\item If the head charges $H_j$ (unmarked rule, or marked rule at level $j\ge1$ with an unmarked tail): $N(e)\le H_j-aH_i\le H_{i+1}-aH_i=1$.
+\item If the head is marked at level $0$ under the marked rule: it charges $H_1$, and $N(e)\le H_1-aH_0=1$.
+\item If the head is marked at level $j\ge1$ under the marked rule and the tail is marked: then $p>2t$, the marked rule applies at the tail, and $N(e)=J_j-aH_i-h\Delta_i\le J_{i+1}-aH_i-h\Delta_i=1$.
+\end{itemize}
+(b) Both endpoints are marked and have level $k$. If $p\le2t$, then $h=1$ and $N(e)=H_k-aH_k=-(a-1)H_k=1-\lambda$. If $p>2t$, then $N(e)=J_k-aH_k-h\Delta_k=-(a-1)H_k-(h-1)\Delta_k=1-\lambda$.
+
+(c) The head gives no charge, so $N(e)$ is minus the tail credit, which equals the value in (b) minus the head charge $U$ that a deleted head would have given.
+\end{proof}
+
+\begin{lemma}[Accounting inequality and the mass bound]\label{lem:mass}
+Let $T'$ be any set of targets, with $X'$ the weight of those with deleted head and $Y'$ the weight of those with surviving head, and let $Z$ be any set of edges whose two endpoints survive ($T'$ and $Z$ are disjoint, since every target has a deleted endpoint). Then
+\begin{equation}\label{eq:account}
+ 0\le W-w(T')-w(Z)+(1-\lambda)X'+(1-\lambda-U)Y'.
+\end{equation}
+In particular $X+Y\le W/\lambda$, so the failure mass is at most $1/\lambda$ and $M\le 1/\lambda=2t/(a^k+(h-1)h^k)$.
+\end{lemma}
+\begin{proof}
+Every charge and every credit is attached to one edge at one deleted vertex, so $\sum_v\Phi(v)=\sum_e w(e)N(e)$. The left side is nonnegative by Lemma~\ref{lem:balance}. On the right, the edges of $Z$ receive no charge or credit and contribute zero; every other edge outside $T'$ contributes at most its weight, by Lemma~\ref{lem:edge}(a) if it is not a target, and by Lemma~\ref{lem:edge}(b), (c) and $\lambda>1$ if it is. The edges of $T'$ contribute $(1-\lambda)X'+(1-\lambda-U)Y'$. This gives~(\ref{eq:account}). With $T'$ the set of all targets, $Z$ empty and $U\ge0$, it gives $0\le W-\lambda(X+Y)$. Normalize $W=1$ and use Lemma~\ref{lem:const}(iv).
+\end{proof}
+Only deleted vertices enter the accounting, so no assumption about the incentives or beliefs of surviving types beyond the witness conditions is required. For $t\ge1/2$ the bound $M\le1$ is trivial.
+
+\section{Matching finite constructions}\label{sec:constructions}
+This section shows that the bounds of Lemmas~\ref{lem:high} and~\ref{lem:mass} are approached. The constructions are versions of the two-player chain of \cite[p.~1296]{km97b}, with supply trees that provide the required depth and marks. Every construction is a graph in which every vertex is deleted, so that by Lemma~\ref{lem:deletion} every type plays $B$ in every equilibrium. The constructions use a parameter $s<t$ in place of $t$, which makes the deletion inequalities strict.
+
+\begin{lemma}[Deletion in an acyclic flow]\label{lem:acyclic}
+Suppose the good edges of a graph are directed without directed cycles, and every vertex either has outgoing good weight equal to $s$ times its mass, for some $s<t$, or has no outgoing good edge. Then every vertex is deleted.
+\end{lemma}
+\begin{proof}
+Order the vertices so that the tail of every directed good edge precedes its head, and delete them in this order. When a vertex $v$ is reached, all tails of its incoming good edges are already deleted, so its good weight to active vertices is at most its outgoing good weight, which is $s\,m(v)<t\,m(v)$ or zero. So $v$ may be deleted. By Lemma~\ref{lem:deletion}(c) the set of survivors does not depend on the order, so it is empty.
+\end{proof}
+
+Fix $s$ with $0<s<t\le1/2$ and $2p\le1+s$ (possible for $s$ close to $t$ when $p<p_*$). Until Lemma~\ref{lem:limit}, write $a=(1-s)/s$, $h=\max\{1,(p-s)/s\}$ and $b=\max\{0,(p-s)/s\}$, and define $H_j,\Delta_j,J_j,\lambda$ as in Section~\ref{sec:upper} with these values, which is the same as evaluating them at $s$ instead of $t$. Note $a>1$, $b\le h<a$, and $b=h$ when $p>2s$.
+
+\emph{Supplies.} A \emph{sender} is a vertex with exactly one outgoing good edge. Each sender of outgoing weight $w$ receives incoming good weight and bad weight adding up to $a\,w$, so its outgoing share is $1/(1+a)=s$. Each vertex carries a label in $\{0,\dots,k\}$ and a mark. Bad weight at a sender of label $0$ is recorded as a \emph{stub}; at the end every stub is joined to the corresponding vertex of a mirror copy. A stub therefore counts at half its weight in the total weight of one copy. For $j\ge1$ and $w>0$ define two trees, each ending in a sender of label $j-1$ whose outgoing edge of weight $w$ goes to a receiver of label $j$ outside the tree:
+\begin{itemize}
+\item an \emph{unmarked supply} $N_j(w)$: an unmarked sender of label $j-1$ that receives a stub of weight $a\,w$ if $j=1$, and the outgoing edge of an unmarked supply $N_{j-1}(a\,w)$ if $j\ge2$;
+\item a \emph{marked supply} $C_j(w)$: a marked sender of label $j-1$ that receives, if $j=1$, the outgoing edge of $N_1(b\,w)$ and a stub of weight $(a-b)w$; and, if $j\ge2$, the outgoing edges of $C_{j-1}(b\,w)$ and $N_{j-1}((a-b)w)$.
+\end{itemize}
+Here $N_1(b\,w)$ is a sender of label $0$ and its edge into the marked sender of label $0$ joins two vertices of label $0$. Trees of weight zero are omitted.
+
+\begin{lemma}[Supplies]\label{lem:supply}
+Let $j\ge1$ and $w>0$.
+\begin{enumerate}
+\item[(a)] The total weight of $N_j(w)$, counting stubs at half, is $H_jw$. If $p>2s$, the total weight of $C_j(w)$ is $J_jw$; in every case it is a finite multiple $c_jw$ of $w$.
+\item[(b)] Suppose the receiver of a marked supply is marked and every stub at a marked sender is joined to a marked vertex. Then every marked sender in the supply has good share at least $p$ and share of edges to marked vertices at least $p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Induction on $j$. $N_1(w)$ consists of the edge of weight $w$ and a stub of weight $aw$, counted at half: total $(1+a/2)w=H_1w$. For $j\ge2$, $N_j(w)$ has total $w+aH_{j-1}w=H_jw$. If $p>2s$, then $b=h$, and $C_1(w)$ has total $w+hH_1w+(a-h)w/2=\bigl(1+a/2+h(H_1-\tfrac12)\bigr)w=(H_1+h\Delta_0)w=J_1w$. For $j\ge2$, $C_j(w)$ has total $w+hJ_{j-1}w+(a-h)H_{j-1}w=\bigl(1+aH_{j-1}+h\Delta_{j-1}\bigr)w=J_jw$, by Lemma~\ref{lem:const}(iii). In general the same recursion with $b$ in place of $h$ gives a finite multiple of $w$.
+
+(b) Consider a marked sender of outgoing weight $w$; its mass is $(1+a)w=w/s$. If its label is $0$, its good weight is $w+bw$ and its weight to marked vertices is $w+(a-b)w$ (the receiver and the stub's partner are marked). The shares are $s(1+b)\ge p$ (equal to $p$ if $b>0$, and $s\ge p$ if $b=0$) and $s(1+a-b)=1-sb$, which equals $1+s-p\ge p$ if $b>0$ and $1$ if $b=0$. If its label is at least one, its good share is one and its weight to marked vertices is $w+bw$ (the receiver and the marked supply), with share $s(1+b)\ge p$.
+\end{proof}
+
+\begin{lemma}[Target path for $t\le1/2$]\label{lem:path}
+Let $n\ge1$. Take marked vertices $v_0,\dots,v_n$ of label $k$, edges $v_{i-1}\to v_i$ of weight one ($i=1,\dots,n$, the \emph{designated} edges), a marked supply $C_k(1)$ into $v_0$, and, for $i=0,\dots,n-1$, a marked supply $C_k(h-1)$ and an unmarked supply $N_k(a-h)$ into $v_i$. Form two copies of this graph, exchange the two players in the second copy, and join each stub to its mirror image by a bad edge of the stub's weight. Then the result is an information model in which every type is deleted and every designated edge lies in $S$. The designated mass equals
+\[
+ \frac{n}{c_k+n\lambda}\ \longrightarrow\ \frac1\lambda\qquad(n\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Information model.} Each copy is a tree, hence bipartite. In the second copy the two sides are exchanged, so a bad edge joining a vertex to its mirror image joins the two sides. All weights are positive (trees of weight zero are omitted), and every vertex has an edge.
+
+\emph{Shares and deletion.} For $i<n$, $v_i$ receives good weight $1+(h-1)+(a-h)=a$ (one unit from $C_k(1)$ or from $v_{i-1}$) and sends one unit, so it is a sender with share $s$. The vertex $v_n$ has no outgoing edge, and every other vertex is a sender of share $s$. All directed edges point from a supply toward the path or along the path, so there is no directed cycle; Lemma~\ref{lem:acyclic} shows that every vertex is deleted. Bad edges carry no good weight and do not affect this argument.
+
+\emph{Levels.} Every endpoint of a bad edge is a sender of label $0$ or its mirror image. Along every good edge the labels differ by at most one (a sender of label $j-1$ feeds a receiver of label $j$, label $0$ feeds label $0$ inside a marked supply, and the path joins labels $k$). By Lemma~\ref{lem:levels}(c) every $v_i$ has level $k$, so every designated edge lies in $K^kE$ by Lemma~\ref{lem:levels}(b).
+
+\emph{Marks.} For $i<n$ the marked weight at $v_i$ is $1+(h-1)$ incoming plus one outgoing, with share $s(1+h)\ge s(1+b)\ge p$; its good share is one. At $v_n$ both shares are one. Every stub at a marked sender is joined to the mirror image of that sender, which is marked. By Lemma~\ref{lem:supply}(b) all marked senders in supplies satisfy the inequalities of Lemma~\ref{lem:marks}(b). Lemma~\ref{lem:marks}(c) shows that all edges between marked vertices lie in $C^pE$; in particular every designated edge lies in $S$.
+
+\emph{Mass.} Per copy, $C_k(1)$ costs $c_k$ and each designated edge with the supplies of its tail costs $1+(h-1)J_k+(a-h)H_k$ if $p>2s$ (then the marked supplies cost $J_k$ per unit) and $1+(a-1)H_k$ if $p\le2s$ (then $h=1$). In both cases this equals $1+(a-1)H_k+(h-1)\Delta_k=\lambda$. With two copies the designated mass is $2n/\bigl(2(c_k+n\lambda)\bigr)$.
+\end{proof}
+
+For $t>1/2$ the full loss corresponds to remark~(i) of \cite[p.~1296]{km97b}: when the thresholds sum to at least one, an event of probability close to one can fail to be common belief anywhere. The next construction adds the depth and marks needed here.
+
+\begin{lemma}[Growing chain for $t>1/2$]\label{lem:chain}
+Let $1/2<s<t$ with $2p\le1+s$, put $\rho=s/(1-s)>1$, and let $n\ge1$. In each of two copies take a marked root $r$, an unmarked auxiliary vertex $x$, an unmarked leaf $y$ and marked path vertices $v_1,\dots,v_{k+n}$, with $v_0=r$. Edges: a good edge $x\to r$ and a bad edge $xy$, both of weight $(1-s)/2$; good edges $v_i\to v_{i+1}$ of weight $s\rho^i$ for $i=0,\dots,k+n-1$. Exchange the players in the second copy and join the two roots by a bad edge of weight $(1-s)/2$. Then every type is deleted, the edges $v_i\to v_{i+1}$ with $i\ge k$ (the designated edges, $n$ per copy) lie in $S$, and their total probability tends to one as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+The graph consists of two trees joined by one edge between the two sides, so it is bipartite. The root has mass $(1-s)/2+(1-s)/2+s=1$, good share $(1-s)/2+s=(1+s)/2\ge p$ and share to marked vertices (the mirror root and $v_1$) also $(1+s)/2\ge p$. Every path vertex has good share one and marked share one.
+
+\emph{Deletion.} The leaf has no good edge and is deleted. The auxiliary vertex has good share $1/2<t$ and is deleted. The root then has good weight $s<t$ to active vertices and is deleted. For $1\le i<k+n$, $v_i$ has outgoing share $\rho/(1+\rho)=s<t$ once $v_{i-1}$ is deleted, and the last vertex has no outgoing edge. So every vertex is deleted.
+
+\emph{Levels and marks.} Give $r,x,y$ label $0$ and $v_i$ label $\min\{i,k\}$. Bad endpoints have label $0$ and adjacent labels differ by at most one, so by Lemma~\ref{lem:levels}(c) the designated edges join vertices of level $k$. By Lemma~\ref{lem:marks}(c) they lie in $C^pE$.
+
+\emph{Mass.} The designated weight is $2\sum_{i=k}^{k+n-1}s\rho^i$, which tends to infinity, while all other weight is $2\bigl((1-s)+\sum_{i<k}s\rho^i\bigr)+(1-s)/2$, independent of $n$.
+\end{proof}
+
+\begin{lemma}[Limits]\label{lem:limit}
+For $p<p_*$, the constructions of Lemmas~\ref{lem:path} and~\ref{lem:chain} give completely deleted models whose failure mass in $S$ tends to the value of $M$ in~(\ref{eq:M}).
+\end{lemma}
+\begin{proof}
+For $t>1/2$ choose $s\in(1/2,t)$ with $2p\le1+s$ and let $n\to\infty$ in Lemma~\ref{lem:chain}. For $t\le1/2$, the designated mass of Lemma~\ref{lem:path} tends to $1/\lambda_s$, where $\lambda_s=\bigl(a_s^k+(h_s-1)h_s^k\bigr)/(2s)$ by Lemma~\ref{lem:const}(ii), with $a_s=(1-s)/s$ and $h_s=\max\{1,(p-s)/s\}$. As $s\uparrow t$, $a_s\to a$ and $h_s\to h$, because both are continuous in $s$, so $\lambda_s\to\bigl(a^k+(h-1)h^k\bigr)/(2t)$. For $t<1/2$ this is $1/M$. For $t=1/2$, $a=1$ and $h=1$ (because $p<3/4$ gives $(p-t)/t=2p-1<1$), so the limit of $1/\lambda_s$ is one. In every case the designated edges are failures in $S$ by Lemma~\ref{lem:deletion}(d).
+\end{proof}
+At the boundary $p=2t$ (for $t<1/2$), $h_s=(2t-s)/s>1$ for every $s<t$, so the construction uses marked supplies, while the formula has $h=1$; the value $M$ is reached by continuity as $h_s\to1$.
+
+\section{From failure probability to welfare}\label{sec:welfare}
+\begin{lemma}[Welfare upper bound]\label{lem:welfare}
+Let $t<1/2$, $p<p_*$, $D\subseteq S$ and $d=\Prb(D)$. Then
+\[
+ 1-V_D(\sigma^*)\le\frac{(1-t)(1-d)}{d(\lambda-1)}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: loss in $\sigma^*$.} Let $x$ be the probability of states of $D$ with two deleted endpoints and $y$ that of states of $D$ with exactly one deleted endpoint. On the first kind both players play $B$ and the average payoff is $t$; on the second, the survivor plays $A$ against $B$ and the average payoff is $t/2$; at the remaining states of $D$ both play $A$ in $E$ and the payoff is one. Hence
+\[
+ d\bigl(1-V_D(\sigma^*)\bigr)=(1-t)x+(1-t/2)y=(1-t)\bigl[x+(1+q)y\bigr],\qquad q=\frac{t}{2(1-t)}=\frac1{2a}.
+\]
+\emph{Step 2: accounting.} The states of $D$ with a deleted endpoint are targets (Lemma~\ref{lem:marks}(d)): those with two deleted endpoints have a deleted head, and those with one have a surviving head. Apply~(\ref{eq:account}) with $W=1$, $T'$ the set of these targets ($X'=x$, $Y'=y$) and $Z$ the remaining states of $D$, of probability $d-x-y$. Then $W-w(T')-w(Z)=1-d$, and~(\ref{eq:account}) becomes
+\[
+ (\lambda-1)(x+y)+Uy\le1-d.
+\]
+
+\emph{Step 3: the mismatch premium.} The saving $U$ on a surviving head covers the premium $q$: by Lemma~\ref{lem:const}(i), $a-1<2a$ and $h-1<a<2a$, so
+\[
+ q(\lambda-1)=\frac{(a-1)H_k+(h-1)\Delta_k}{2a}\le H_k+\one_{\{p>2t\}}\Delta_k=U .
+\]
+(If $p\le2t$, then $h=1$ and the $\Delta_k$ term vanishes on both sides; the inequality is far from tight.) Hence $(\lambda-1)\bigl[x+(1+q)y\bigr]\le1-d$, and Step 1 gives the claim.
+\end{proof}
+\begin{lemma}[Sharpness of the welfare bound]\label{lem:sharp}
+Let $0<\alpha<1$. Suppose a model $G_0$ has every type deleted and contains a set $T\subseteq S$ of probability $m\in(0,1)$. Then there is a model $G$ and an event $D\subseteq S(G)$ with $\Prb(D)\ge\alpha$ and
+\[
+ 1-\max_{\sigma\in\mathcal B(G)}V_D(\sigma)=
+ \begin{cases}1-t, & m\ge\alpha,\\[2pt]
+ (1-t)\dfrac{m(1-\alpha)}{(1-m)\alpha}, & m<\alpha.\end{cases}
+\]
+The same holds with $R^pE$ in place of $C^pE$.
+\end{lemma}
+\begin{proof}
+If $m\ge\alpha$, take $G=G_0$ and $D=T$. Every type plays $B$ in every equilibrium (Lemma~\ref{lem:deletion}(a)), so $V_D=t$.
+
+If $m<\alpha$, put $g=(1-\alpha)/(1-m)\in(0,1)$. Multiply all weights of $G_0$ by $g$ and add one further state $\bar\omega\in E$ of probability $1-g$, which forms a cell of its own for each player. Posteriors, levels and marks in $G_0$ do not change, and deletion proceeds separately in each component, so every type of $G_0$ is still deleted. The state $\bar\omega$ lies in $K^kE$ (its component has no bad edge), and $\{\bar\omega\}$ is an ordinary and a repeated $p$-witness, so $\bar\omega\in S$. Let $D=T\cup\{\bar\omega\}$. Then $\Prb(D)=gm+1-g=1-g(1-m)=\alpha$. In every equilibrium the states of $T$ yield average payoff $t$, and $\bar\omega$ yields at most one; the profile with $A$ at the two types of $\bar\omega$ and $B$ elsewhere is an equilibrium attaining this. Hence
+\[
+ 1-\max_\sigma V_D(\sigma)=1-\frac{tgm+1-g}{\alpha}=\frac{(1-t)gm}{\alpha}=(1-t)\frac{m(1-\alpha)}{(1-m)\alpha},
+\]
+using $\alpha-1+g=gm$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+\emph{Case $p\ge p_*$.} Lemma~\ref{lem:high} gives $M=0$ and $V_D(\sigma^*)=1$ for every admissible $D$, so $L=0$, which is~(\ref{eq:loss}) with $M=0$.
+
+\emph{Case $\alpha=1$.} Then $\Prb(D)=1$, and full support gives $D=\Omega$; since $D\subseteq S\subseteq E$, $E=\Omega$, and all-$A$ play is an equilibrium with $V_D=1$. So $L=0$.
+
+\emph{Mass, $p<p_*$.} For $t\ge1/2$, $M\le1$ trivially; for $t<1/2$, $M\le1/\lambda$ by Lemma~\ref{lem:mass}. Lemma~\ref{lem:limit} gives completely deleted models whose failure mass tends to these values. Hence~(\ref{eq:M}).
+
+\emph{Welfare upper bound, $p<p_*$, $\alpha<1$.} All-safe play gives $1-\max_\sigma V_D(\sigma)\le1-t$. For $t<1/2$, Lemma~\ref{lem:welfare} with $d\ge\alpha$, together with $\max_\sigma V_D(\sigma)\ge V_D(\sigma^*)$, gives
+\[
+ 1-\max_\sigma V_D(\sigma)\le\frac{(1-t)(1-\alpha)}{\alpha(\lambda-1)}=(1-t)\frac{1-\alpha}{\alpha}\,\frac{M}{1-M},
+\]
+since $(1-d)/d$ decreases in $d$ and $1/(\lambda-1)=M/(1-M)$ for $M=1/\lambda$.
+
+\emph{Welfare lower bound, $p<p_*$, $\alpha<1$.} Apply Lemma~\ref{lem:sharp} to the models of Lemma~\ref{lem:limit} with $T$ the designated edges, of probability $m\to M$. If $M=1$, eventually $m\ge\alpha$ and the loss is $1-t$. If $M<1$, the value $(1-t)\min\{1,(1-\alpha)m/(\alpha(1-m))\}$ is increasing in $m$ and tends to~(\ref{eq:loss}).
+
+Finally, for $\alpha<1$, $(1-\alpha)M/(\alpha(1-M))\ge1$ if and only if $\alpha\le M$.
+\end{proof}
+
+\section{Repeated belief and numerical implications}\label{sec:repeated}
+\begin{theorem}[Repeated belief]\label{thm:repeated}
+Replace $C^p E$ by $R^p E$ throughout the definitions, and write $M_R$ and $L_R$ for the resulting quantities. Then $L_R=0$ for $\alpha=1$, equation~(\ref{eq:loss}) holds for $\alpha<1$ with $M_R$ in place of $M$, and
+\[
+ M_R=\begin{cases}
+ 0 & p\ge t,\\
+ 1 & p<t,\quad t\ge 1/2,\\
+ 2t/a^k & p<t,\quad t<1/2.
+ \end{cases}
+\]
+\end{theorem}
+
+The lower bound uses the chain of \cite[p.~1296]{km97b}, with weights growing by the factor $s/(1-s)$; $M_R$ is its mass beyond depth $k$.
+
+\begin{lemma}[Two-sided chain]\label{lem:twochain}
+Let $0\le p\le s<t$ with $s>0$, put $r=s/(1-s)$, and let $n>k$. Take a central bad edge of weight one and, from each of its endpoints, a path of $n$ good edges in which the $j$th edge from the center has weight $r^j$. Then the whole state space is a repeated $p$-witness, every type is deleted, and the edges with $j\ge k+1$ lie in $K^kE\cap R^pE$. Their probability is
+\[
+ m_n=\frac{2\sum_{j=k+1}^{n} r^j}{1+2\sum_{j=1}^{n}r^j},
+\]
+which tends to $2sr^k$ as $n\to\infty$ if $s<1/2$, and to one if $s\ge1/2$.
+\end{lemma}
+\begin{proof}
+The graph is a path, hence bipartite. Each endpoint of the central edge has mass $1+r$ and good share $r/(1+r)=s$; every other vertex except the two ends has good share one and outgoing share $r^{j+1}/(r^j+r^{j+1})=s$ toward the outside; the two ends have good share one. Every share of $E$ is at least $s\ge p$, so $\Omega$ is a repeated $p$-witness. The two central vertices have good weight $s\,m<t\,m$ and are deleted; deletion then proceeds outward, since each next vertex has good weight to active vertices equal to $s$ times its mass, and the two ends have none left. A vertex at distance $j$ from the center has level $\min\{j,k\}$, so the $j$th edge lies in $K^kE$ exactly when $j-1\ge k$ (Lemma~\ref{lem:levels}(b)). If $s<1/2$, then $r<1$ and $m_n\to\bigl(2r^{k+1}/(1-r)\bigr)/\bigl(1+2r/(1-r)\bigr)=2r^{k+1}/(1+r)=2sr^k$, as $1+r=1/(1-s)$. If $s=1/2$, $r=1$ and $m_n=2(n-k)/(1+2n)\to1$; if $s>1/2$, the weights grow geometrically and $m_n\to1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:repeated}]
+\emph{Case $p\ge t$.} By Lemma~\ref{lem:repeated}, every state of $K^kE\cap R^pE\subseteq E$ has two surviving endpoints and is played as $(A,A)$ in $\sigma^*$. So $M_R=0$ and $L_R=0$.
+
+\emph{Case $p<t$, upper bound.} Since $R^pE\subseteq\Omega=C^0E$, every admissible pair $(G,D)$ for the repeated problem is admissible for the ordinary problem at confidence zero. Hence $M_R\le M(k,t,0)$ and $L_R\le L(k,t,0,\alpha)$. At $p=0$, $h=1$, so $M(k,t,0)$ is the stated $M_R$.
+
+\emph{Case $p<t$, lower bound.} Choose $s$ with $\max\{p,1/2\}\le s<t$ if $t>1/2$, and $p\le s<t$, $s>0$, otherwise. Lemma~\ref{lem:twochain} gives completely deleted models with failure mass $m_n$ in $K^kE\cap R^pE$; letting $n\to\infty$ and then $s\uparrow t$ gives $2t(t/(1-t))^k=2t/a^k$ if $t<1/2$, and one if $t\ge1/2$ (for $t=1/2$, $2sr^k\to1$ as $s\uparrow1/2$). Lemma~\ref{lem:sharp}, in its repeated version, gives the welfare lower bound as in the proof of Theorem~\ref{thm:ordinary}, and the case $\alpha=1$ is the same.
+\end{proof}
+
+\subsection{What the thresholds mean}
+At a fixed numerical confidence, repeated belief is stronger. It can therefore guarantee efficient play even when ordinary belief allows complete failure. In particular, take $t=2/3$ and $p=33/40$. Under ordinary belief choose $s=13/20$ in the growing chain of Lemma~\ref{lem:chain}, which is allowed by the weak inequality $2p\le1+s$, here an equality. With $k=10$ and paths of $20$ edges, the resulting graph has 45 states and puts $0.997953$ of the prior mass on the final ten edges of the two paths combined (exact rational computation, Section~\ref{sec:programs}). Every type is deleted, so every type chooses safety in every equilibrium, and on the event formed by these states, of probability above $0.99$, the loss is the full $1-t=1/3$. At the same confidence under repeated belief, Lemma~\ref{lem:repeated} guarantees participation in an equilibrium because $33/40>2/3$.
+
+\subsection{Comparative statics}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../figures/frontiers.pdf}
+\caption{Worst conditional loss $L$. Panel A holds ordinary confidence at $p=0.6$ and the minimum event probability at $\alpha=0.5$, for $t=0.4$ (solid, circles) and $t=0.5$ (dashed, squares). Panel B fixes $k=2$, $t=0.2$ and $\alpha=0.1$; ordinary belief is solid and repeated belief dashed, and the two curves coincide for $p<0.2$. Open circles show left limits and filled circles show values at the threshold. All curves use the formulas of Theorems~\ref{thm:ordinary} and~\ref{thm:repeated}.}
+\label{fig:frontiers}
+\end{figure}
+In Panel A of Figure~\ref{fig:frontiers}, the full loss of $0.5$ persists at the tie in risk dominance, $t=1/2$. For $t=0.4$, the maximum mass of failures declines with depth, although the conditional loss is initially capped by the all-safe equilibrium. In Panel B, ordinary confidence begins to improve the bound above $p=0.4=2t$. At $p=0.6=p_*$ the first forced withdrawal inside the common-belief event becomes impossible. Repeated belief reaches the same guarantee at $p=0.2=t$.
+
+\begin{table}[ht]
+\centering
+\caption{Selected worst-case losses and ordinary failure mass}
+\label{tab:examples}
+\input{../results/table1_rows.tex}\\[3pt]
+\small $M$ is the ordinary failure mass~(\ref{eq:M}), $L$ the ordinary loss~(\ref{eq:loss}) and $L_R$ the loss under repeated belief (Theorem~\ref{thm:repeated}), rounded to five decimals.
+\end{table}
+The first row of Table~\ref{tab:examples} illustrates why the event size matters. Although at most about $2.34\%$ of prior mass can qualify as forced failure, the welfare shortfall on a selected event of probability $10\%$ can approach $0.1722$. Dividing the mass bound by $\alpha$ alone would give $(1-t)M/\alpha\approx0.1869$; this overstates the loss because it ignores the probability needed outside the evaluation event to sustain those failures.
+
+\section{Discussion: what information would change the outcome?}\label{sec:discussion}
+For the technology example, a survey that establishes first-order confidence in viability cannot establish either common-belief condition. Even evidence of ordinary common belief may leave a gap between confidence in viability and confidence in joint success. A sufficient intervention in this model is public certification of viability on the evaluation event. A different intervention would certify that each firm assigns probability at least $t$ to viability together with membership in a self-supporting event, that is, repeated common $t$-belief. The second requires less than certainty, but the condition applies at every signal represented in that event.
+
+The distinction between finite depth and confidence also affects how evidence accumulates. With a fixed safe payoff below one half, greater depth eventually limits the size of a cascade regardless of the confidence constraint. At and above one half, longer chains can preserve the full loss on events of arbitrarily large probability. A uniform welfare guarantee then requires additional restrictions.
+
+\section{Programs and numerical checks}\label{sec:programs}
+The programs are in the folder \texttt{code} of the repository and write their outputs to the folders \texttt{results} and \texttt{figures}. No data are used. The computations supplement the proofs and do not replace them.
+
+\emph{Linear relaxation} (\texttt{mass\_bound.py}). For $t<1/2$ and $p<p_*$, index groups by $u=(j,c)$, where $j$ is an integer from zero to $k$ and $c$ indicates membership in the set of marked vertices. Variables $w_{uvg}\ge0$ describe unit-normalized mass from $u$ to $v$, with $g=1$ for a good edge. Allow $|j_u-j_v|\le1$ on good edges and require both levels zero on bad edges. Good edges are directed by deletion order. Bad edges can be recorded in either direction. For group $u$, let $m_u$ count mass at both ends, $o_u$ count outgoing good mass, $e_u$ count incident good mass, and $f_u$ count incident mass whose opposite endpoint is marked. An edge within a group contributes twice to incident mass and once to outgoing mass if good. Maximize $w_{zz1}$ for $z=(k,1)$ subject to
+\[
+ \sum_{u,v,g}w_{uvg}=1,\qquad o_u\le t m_u,\qquad
+ e_u,f_u\ge p m_u\ \text{ for marked groups}.
+\]
+This relaxation assumes complete deletion, allows directed cycles and replaces strict inequalities by weak ones. Its purpose is to check the mass formula. It cannot certify finite implementation, mixed equilibrium behavior or the welfare step. The grid takes $k=1,\ldots,5$, $t\in\{0.12,0.20,0.29,0.33,0.40,0.49\}$ and $p\in\{0,\,t,\,0.5,\,p_*-0.001,\,1.998t\}$, which gives 150 parameter points. At 10 of them ($t=0.40$ and $t=0.49$ with $p=1.998t$) $p$ exceeds $p_*$; there $M=0$ by Theorem~\ref{thm:ordinary} (Lemma~\ref{lem:high}) and no linear program is solved. At the other 140 points a linear program is solved, and its optimum agrees with~(\ref{eq:M}) to within $1.11\times10^{-16}$, below the tolerance $10^{-8}$ used in the program. The comparison is written to \texttt{results/lp\_checks.csv}.
+
+\emph{Finite constructions} (\texttt{finite\_constructions.py}). In exact rational arithmetic the program builds 14 graphs from Lemmas~\ref{lem:path} and~\ref{lem:chain}: three each for $(t,p)=(1/5,1/2)$, $(2/5,3/5)$ and $(1/2,7/10)$, with $s=t-10^{-4}$, and five for $(t,p,s)=(2/3,33/40,13/20)$. For each graph it checks that the weights are positive, that the graph is bipartite, that marked types satisfy the witness inequalities, that the designated states lie in $K^kE$ (by iterating the operator $K$), and that iterated deletion removes every type. For example, with $t=1/5$, $p=1/2$, $k=2$, $s=0.1999$ and $n=100$, a graph with 1,811 states gives designated mass $0.0232114$ against the supremum $0.0233577$. The example of Section~\ref{sec:repeated} is the graph with $t=2/3$, $k=n=10$ (45 states, mass $0.997953$). The results are in \texttt{results/constructions.csv}.
+
+\emph{Repeated chains, table and figure} (\texttt{reproduce\_all.py}). This program runs the two programs above, evaluates nine chains of Lemma~\ref{lem:twochain} in rational arithmetic ($k=2$, $t\in\{1/5,1/2,2/3\}$, $p=t/2$, $s=t-1/n^2$, $n\in\{10,50,200\}$), checking that every share lies in $[p,t)$ and that the mass does not exceed $M_R$, and writes the values of Table~\ref{tab:examples} and Figure~\ref{fig:frontiers} from the closed forms. Its printed output is saved as \texttt{results/run\_log.txt}.
+
+\section{Limits}\label{sec:limits}
+\paragraph{Payoffs.} Safety pays the same amount against either action. Altering the payoff from unilateral participation can change both the threshold for withdrawal and the welfare cost of a mismatch. The single margin $\delta$ does not identify these quantities in a general coordination game.
+
+\paragraph{Uniformity.} The supremum allows the information structure to change with $k$. In any fixed finite graph, levels eventually exhaust every component containing a bad edge: once $k$ exceeds the number of vertices, no state of such a component lies in $K^kE$. On components containing only good edges all types can participate. The persistent loss therefore concerns uniform approximation across information structures.
+
+\paragraph{Supremum and components.} The bounds are suprema; the proof uses strict inequalities to force withdrawals, and the constructions approach the bounds only in the limit $s\uparrow t$, $n\to\infty$. The mass and welfare results allow disconnected components. The lower bound for an intermediate conditional loss uses a separate state where viability is certain. Requiring a connected graph, restricting likelihood ratios or fixing the number of signals may change the attainable frontier. The present analysis leaves those restrictions open.
+
+\paragraph{Earlier work.} The sufficient confidence levels are known results applied to this game, and the per-type inequality, the dual method and the chain constructions come from \cite{km97b} (Section~\ref{sec:lit}).
+
+\paragraph{Model and selection.} The model is finite, with a common prior and full support. The welfare criterion lets the players select the best equilibrium on the evaluation event; the evaluation event is known to the analyst and not announced to the players.
+
+\paragraph{Computations.} The linear relaxation of Section~\ref{sec:programs} is solved in floating point at 140 parameter points; it assumes complete deletion and cannot certify finite implementation, mixed equilibrium behavior or the welfare step. The 14 graphs are finite instances of the constructions; for the nine chains only the share ratios and the mass are computed. Neither replaces the proofs.
+
+\section{Conclusion}
+Depth, confidence and event size answer different questions. Depth limits how far a forced withdrawal can travel at a given probability cost. Confidence determines whether the first such withdrawal can occur within a witness. Event size determines how much of the resulting failure can be concentrated in the welfare calculation. The sharp bounds combine all three while giving players their most favorable equilibrium.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Theorems~\ref{thm:ordinary} and~\ref{thm:repeated}, Corollary~\ref{cor:asym} and Lemmas~\ref{lem:levels}--\ref{lem:twochain}. \emph{Proved and checked by exact computation:} 14 instances of the constructions of Lemmas~\ref{lem:path} and~\ref{lem:chain}, including the 45-state example of Section~\ref{sec:repeated}, built as graphs in rational arithmetic; for the chain of Lemma~\ref{lem:twochain}, nine exact evaluations of its mass and share ratios (these build no graph). \emph{Computed:} the optima of the linear relaxation at 140 parameter points (floating point) and the values of Table~\ref{tab:examples} and Figure~\ref{fig:frontiers} (closed forms evaluated in floating point). \emph{Taken from the literature:} the evident-event description of common $p$-belief of \cite{ms89}; the inclusion $C^pE\subseteq R^{2p-1}E$ of \cite{ms96}, recorded by \cite{mor}, and with it the two sufficient confidence levels; and, from \cite{km97b}, the inequality of their Lemma~A, the dual method of their Lemmas~C--E and the chain of their p.~1296. These are reproved or adapted here in the finite setting.
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: one fixed payoff matrix in which safety pays the same against either action; finite common-prior models with full support; the bounds are suprema over information structures that may change with $k$, approached in the limit, and their lower bounds for intermediate losses use a disconnected component; the welfare criterion selects the best equilibrium on an event known to the analyst; the computations are finite checks.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/finite-knowledge-coordination}. Section~\ref{sec:programs} describes them, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\begin{thebibliography}{9}
+
+\bibitem[\citeauthoryear{Kajii and Morris}{1997a}]{km97a} Kajii, A., and Morris, S. (1997a).
+Common $p$-belief: the general case.
+\emph{Games and Economic Behavior}, 18(1), 73--82.
+\href{https://doi.org/10.1006/game.1997.0513}{doi:10.1006/game.1997.0513}.
+
+\bibitem[\citeauthoryear{Kajii and Morris}{1997b}]{km97b} Kajii, A., and Morris, S. (1997b).
+The robustness of equilibria to incomplete information.
+\emph{Econometrica}, 65(6), 1283--1309.
+\href{https://doi.org/10.2307/2171737}{doi:10.2307/2171737}.
+
+\bibitem[\citeauthoryear{Monderer and Samet}{1989}]{ms89} Monderer, D., and Samet, D. (1989).
+Approximating common knowledge with common beliefs.
+\emph{Games and Economic Behavior}, 1(2), 170--190.
+\href{https://doi.org/10.1016/0899-8256(89)90017-1}{doi:10.1016/0899-8256(89)90017-1}.
+
+\bibitem[\citeauthoryear{Monderer and Samet}{1996}]{ms96} Monderer, D., and Samet, D. (1996).
+Proximity of information in games with incomplete information.
+\emph{Mathematics of Operations Research}, 21(3), 707--725.
+\href{https://doi.org/10.1287/moor.21.3.707}{doi:10.1287/moor.21.3.707}.
+
+\bibitem[\citeauthoryear{Morris}{1999}]{mor} Morris, S. (1999).
+Approximate common knowledge revisited.
+\emph{International Journal of Game Theory}, 28(3), 385--408.
+\href{https://doi.org/10.1007/s001820050116}{doi:10.1007/s001820050116}.
+
+\bibitem[\citeauthoryear{Morris, Rob and Shin}{1995}]{mrs} Morris, S., Rob, R., and Shin, H. S. (1995).
+$p$-Dominance and belief potential.
+\emph{Econometrica}, 63(1), 145--157.
+\href{https://doi.org/10.2307/2951700}{doi:10.2307/2951700}.
+
+\bibitem[\citeauthoryear{Oyama and Takahashi}{2020}]{ot} Oyama, D., and Takahashi, S. (2020).
+Generalized belief operator and robustness in binary-action supermodular games.
+\emph{Econometrica}, 88(2), 693--726.
+\href{https://doi.org/10.3982/ECTA17237}{doi:10.3982/ECTA17237}.
+
+\bibitem[\citeauthoryear{Rubinstein}{1989}]{rub} Rubinstein, A. (1989).
+The electronic mail game: strategic behavior under ``almost common knowledge''.
+\emph{American Economic Review}, 79(3), 385--391.
+
+\end{thebibliography}
+\end{document}
